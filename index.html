@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <script src="nav.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Präsentation: Albert Schweitzer</title>
+    <link rel="icon" type="image/png" href="images/der gude albert/web_icon.png">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Pacifico&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<button id="global-prev-btn" class="page-nav-btn prev" style="display:none;left:24px;bottom:24px;width:44px;height:44px;font-size:1.7em;border-radius:50%;background:linear-gradient(135deg,#7e57c2 0%,#ff9800 100%);color:#fff;border:none;box-shadow:0 4px 16px rgba(126,87,194,0.18);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9999;box-sizing:border-box;">
+    &#8592;
+</button>
+<button id="global-next-btn" class="page-nav-btn next" style="right:24px;bottom:24px;width:44px;height:44px;font-size:1.7em;border-radius:50%;background:linear-gradient(135deg,#ff9800 0%,#7e57c2 100%);color:#fff;border:none;box-shadow:0 4px 16px rgba(126,87,194,0.18);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:9999;box-sizing:border-box;">
+    &#8594;
+</button>
+    <div class="animated-bg">
+        <div class="bg-circle bg-circle1"></div>
+        <div class="bg-circle bg-circle2"></div>
+        <div class="bg-circle bg-circle3"></div>
+        <div class="bg-circle bg-circle4"></div>
+    </div>
+    <button id="sidebarToggle" style="position:fixed;top:24px;left:24px;z-index:200;width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#7e57c2 0%,#ff9800 100%);border:none;box-shadow:0 4px 16px rgba(126,87,194,0.18);display:flex;align-items:center;justify-content:center;cursor:pointer;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="2" rx="1" fill="white"/><rect x="4" y="11" width="16" height="2" rx="1" fill="white"/><rect x="4" y="16" width="16" height="2" rx="1" fill="white"/></svg>
+    </button>
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-icon" title="Erste Seite" onclick="goToChapter(0)">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 12L12 3L21 12" stroke="white" stroke-width="2"/><rect x="6" y="12" width="12" height="8" rx="2" fill="white"/></svg>
+            </div>
+            <div class="sidebar-icon" title="Letzte Seite" onclick="goToChapter(8)">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M21 12L12 21L3 12" stroke="white" stroke-width="2"/><rect x="6" y="4" width="12" height="8" rx="2" fill="white"/></svg>
+            </div>
+            <div style="width:100%;display:flex;flex-direction:column;align-items:center;margin-top:18px;">
+                <input id="chapterInput" type="number" min="1" max="9" placeholder="Seite" style="width:54px;font-size:1.15em;border-radius:12px;border:1.5px solid #7e57c2;padding:7px 12px;text-align:center;margin-bottom:10px;background:linear-gradient(135deg,rgba(126,87,194,0.18) 0%,rgba(255,152,0,0.18) 100%);box-shadow:0 2px 12px rgba(126,87,194,0.18);backdrop-filter:blur(8px) saturate(180%);color:#4e3b1f;transition:box-shadow 0.2s,border 0.2s;outline:none;" />
+                <button onclick="goToInputChapter()" style="background:linear-gradient(135deg,#7e57c2 0%,#ff9800 100%);color:#fff;border:none;border-radius:9px;width:40px;height:40px;padding:0;font-size:1.3em;font-family:'Montserrat',Arial,sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 16px rgba(126,87,194,0.22),0 2px 8px rgba(255,152,0,0.18);transition:background 0.2s,box-shadow 0.2s;border:2px solid #e0c3fc;">Go</button>
+            </div>
+        </div>
+    </div>
+<div id="image-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(40,20,60,0.85);z-index:99999;align-items:center;justify-content:center;flex-direction:column;">
+    <button id="modal-prev" style="position:absolute;left:32px;top:50%;transform:translateY(-50%);background:linear-gradient(135deg,#7e57c2 0%,#ff9800 100%);color:#fff;border:none;border-radius:50%;width:54px;height:54px;font-size:2em;box-shadow:0 4px 16px rgba(126,87,194,0.18);cursor:pointer;z-index:100001;display:none;">&#8592;</button>
+    <div id="modal-title" style="color:#ffd54f;font-size:1.5em;font-family:'Roboto Slab',serif;margin-bottom:18px;text-align:center;max-width:80vw;"></div>
+    <img id="modal-img" src="" alt="Bild" style="max-width:80vw;max-height:80vh;border-radius:32px;box-shadow:0 8px 32px rgba(220,180,255,0.28);border:4px solid #ffecb3;background:#fffde7;">
+    <button id="modal-next" style="position:absolute;right:32px;top:50%;transform:translateY(-50%);background:linear-gradient(135deg,#ff9800 0%,#7e57c2 100%);color:#fff;border:none;border-radius:50%;width:54px;height:54px;font-size:2em;box-shadow:0 4px 16px rgba(126,87,194,0.18);cursor:pointer;z-index:100001;display:none;">&#8594;</button>
+    <button id="modal-close" style="position:absolute;top:32px;right:32px;background:#fff;color:#7e57c2;border:none;border-radius:50%;width:44px;height:44px;font-size:1.5em;box-shadow:0 2px 8px rgba(126,87,194,0.18);cursor:pointer;z-index:100001;">&times;</button>
+</div>
+    <div class="container">
+    <div class="copyright" onclick="toggleFullscreen()" style="cursor:pointer;">Sebastian Wagner<br><span style="font-size:0.95em;font-family:'Montserrat',sans-serif;">aka Kjlto</span></div>
+        <button id="exit-fullscreen-btn" class="next-btn" style="position:fixed;top:32px;left:48px;padding:12px 32px;font-size:1.2em;z-index:30;display:none;background:linear-gradient(90deg,#7e57c2 0%,#ff9800 100%);">&#8592; Zurück</button>
+        <div id="chapter-0" class="chapter active">
+            <div class="progress">Kapitel 1/9</div>
+            <h2>Einleitung</h2>
+            <div style="display: flex; flex-direction: row; align-items: center; justify-content: center; width: 100%; gap: 48px;">
+                <div style="flex: 1; display: flex; justify-content: center;">
+                    <img src="images/der gude albert/main_image.png" alt="Albert Schweitzer Hauptbild" style="max-width: 240px; width: 100%; border-radius: 32px; box-shadow: 0 8px 32px rgba(220,180,255,0.18); border: 3px solid #ffecb3; background: #fffde7;">
+                </div>
+                <div style="flex: 2; text-align:center; max-width: 600px; width: 100%;">
+                    <h1>Albert Schweitzer</h1>
+                    <p>Willkommen zu meiner Präsentation über Albert Schweitzer – einen der bedeutendsten Humanisten, Ärzte und Friedensnobelpreisträger des 20. Jahrhunderts.<br><br>
+                    Er war ein vielseitiger Mensch: Musiker, Theologe, Arzt und Philosoph. Sein Leben und Wirken sind bis heute ein Vorbild für Mitmenschlichkeit und Engagement.</p>
+                    <ul style="font-size:1.1em;text-align:center;max-width:700px;margin:0 auto 1em auto;color:#4e3b1f;">
+                        <li>Geboren: 14. Januar 1875 in Kaysersberg, Elsass</li>
+                        <li>Gestorben: 4. September 1965 in Lambarene, Gabun</li>
+                        <li>Friedensnobelpreis 1952</li>
+                        <li>Begründer der "Ehrfurcht vor dem Leben"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    <div id="chapter-1" class="chapter">
+            <div class="progress">Kapitel 2/9</div>
+            <h2>Kindheit & Jugend</h2>
+            <img src="images/der gude albert/geburtsort.png" alt="Geburtsort Schweitzers" style="max-width: 240px; width: 100%; border-radius: 32px; box-shadow: 0 8px 32px rgba(220,180,255,0.18); border: 3px solid #ffecb3; background: #fffde7;">
+            <p>Albert Schweitzer wuchs in einer gebildeten und musikalischen Familie auf. Sein Vater war Pfarrer, seine Mutter förderte seine Liebe zur Musik.<br><br>
+            Schon als Kind spielte er Orgel und Klavier und zeigte großes Interesse an Religion und Philosophie.</p>
+            <ul style="font-size:1.1em;text-align:left;max-width:700px;margin:0 auto 1em auto;color:#4e3b1f;">
+                <li>Erste Orgelkonzerte mit 9 Jahren</li>
+                <li>Besonders geprägt durch das christliche Elternhaus</li>
+                <li>Frühe Sensibilität für soziale Fragen</li>
+            </ul>
+        </div>
+    <div id="chapter-2" class="chapter">
+            <div class="progress">Kapitel 3/9</div>
+            <h2>Studium & Ausbildung</h2>
+            <img src="images/der gude albert/albert_school.jpg" alt="Schweitzers Universität" style="max-width: 240px; width: 100%; border-radius: 32px; box-shadow: 0 8px 32px rgba(220,180,255,0.18); border: 3px solid #ffecb3; background: #fffde7;">
+            <p>Schweitzer studierte Theologie, Philosophie und Musik in Straßburg und Paris. Er wurde ein international anerkannter Bach-Experte und Organist.<br><br>
+            Mit 30 Jahren entschied er sich, Medizin zu studieren, um als Arzt in Afrika zu helfen.</p>
+            <ul style="font-size:1.1em;text-align:left;max-width:700px;margin:0 auto 1em auto;color:#4e3b1f;">
+                <li>Promotion in Theologie und Philosophie</li>
+                <li>Veröffentlichung eines berühmten Buches über Bach</li>
+                <li>Medizinstudium ab 1905</li>
+            </ul>
+        </div>
+    <div id="chapter-3" class="chapter">
+            <div class="progress">Kapitel 4/9</div>
+            <h2>Philosophie & Ethik</h2>
+            <img src="images/der gude albert/albert_portrait.webp" alt="Albert Schweitzer Portrait" style="max-width: 240px; width: 100%; border-radius: 32px; box-shadow: 0 8px 32px rgba(220,180,255,0.18); border: 3px solid #ffecb3; background: #fffde7;">
+            <p>Seine Philosophie der "Ehrfurcht vor dem Leben" ist bis heute wegweisend. Schweitzer forderte Respekt und Mitgefühl für alle Lebewesen.<br><br>
+            Er kritisierte die Gleichgültigkeit gegenüber Leid und setzte sich für eine ethische Lebenshaltung ein.</p>
+            <ul style="font-size:1.1em;text-align:left;max-width:700px;margin:0 auto 1em auto;color:#4e3b1f;">
+                <li>"Ich bin Leben, das leben will, inmitten von Leben, das leben will."</li>
+                <li>Gegner von Krieg und Gewalt</li>
+                <li>Wichtige ethische Schriften</li>
+            </ul>
+        </div>
+    <div id="chapter-4" class="chapter">
+            <div class="progress">Kapitel 5/9</div>
+            <h2>Medizinisches Engagement</h2>
+            <img src="images/der gude albert/albert_lambarene.png" alt="Schweitzer in Lambarene" style="max-width: 240px; width: 100%; border-radius: 32px; box-shadow: 0 8px 32px rgba(220,180,255,0.18); border: 3px solid #ffecb3; background: #fffde7;">
+            <p>1913 reiste Schweitzer mit seiner Frau nach Lambarene in Gabun, um dort ein Krankenhaus zu gründen. Trotz schwieriger Bedingungen behandelte er Tausende Menschen.<br><br>
+            Er setzte sich für Hygiene, Bildung und bessere Lebensbedingungen ein und wurde von der Bevölkerung sehr geschätzt.</p>
+            <ul style="font-size:1.1em;text-align:left;max-width:700px;margin:0 auto 1em auto;color:#4e3b1f;">
+                <li>Krankenhausbau mit eigenen Mitteln</li>
+                <li>Behandlung von Tropenkrankheiten</li>
+                <li>Engagement für die lokale Bevölkerung</li>
+            </ul>
+        </div>
+    <div id="chapter-5" class="chapter">
+            <div class="progress">Kapitel 6/9</div>
+            <h2>Friedensarbeit & Nobelpreis</h2>
+            <img src="images/der gude albert/albert_nobelpreis.avif" alt="Nobelpreis" style="max-width: 240px; width: 100%; border-radius: 32px; box-shadow: 0 8px 32px rgba(220,180,255,0.18); border: 3px solid #ffecb3; background: #fffde7;">
+            <p>Schweitzer engagierte sich weltweit für Frieden und Abrüstung. 1952 erhielt er den Friedensnobelpreis für sein humanitäres Wirken.<br><br>
+            Er sprach sich öffentlich gegen Atomwaffen aus und setzte sich für Völkerverständigung ein.</p>
+            <ul style="font-size:1.1em;text-align:left;max-width:700px;margin:0 auto 1em auto;color:#4e3b1f;">
+                <li>Friedensnobelpreis für sein Lebenswerk</li>
+                <li>Aktive Friedensarbeit und Vorträge</li>
+                <li>Briefwechsel mit Albert Einstein</li>
+            </ul>
+        </div>
+    <div id="chapter-6" class="chapter">
+            <div class="progress">Kapitel 7/9</div>
+            <h2>Vermächtnis</h2>
+            <img src="images/der gude albert/albet_grab.jpg" alt="Grab Schweitzers" style="max-width: 240px; width: 100%; border-radius: 32px; box-shadow: 0 8px 32px rgba(220,180,255,0.18); border: 3px solid #ffecb3; background: #fffde7;">
+            <p>Albert Schweitzers Lebenswerk inspiriert bis heute Menschen weltweit. Seine Werte und sein Engagement sind aktueller denn je.<br><br>
+            Viele Organisationen und Stiftungen setzen seine Arbeit fort und fördern Bildung, Gesundheit und Frieden.</p>
+            <ul style="font-size:1.1em;text-align:left;max-width:700px;margin:0 auto 1em auto;color:#4e3b1f;">
+                <li>Schweitzer-Stiftungen weltweit</li>
+                <li>Vorbild für humanitäre Arbeit</li>
+                <li>Sein Krankenhaus existiert bis heute</li>
+            </ul>
+        </div>
+    <div id="chapter-7" class="chapter">
+            <div class="progress">Kapitel 8/9</div>
+            <h2>Fazit</h2>
+            <img src="images/der gude albert/albert_zitat.jpg" alt="Albert Schweitzer Zitat" style="max-width: 240px; width: 100%; border-radius: 32px; box-shadow: 0 8px 32px rgba(220,180,255,0.18); border: 3px solid #ffecb3; background: #fffde7;">
+            <p>Albert Schweitzer zeigt uns, wie wichtig es ist, sich für andere einzusetzen und Verantwortung zu übernehmen. Sein Leben ist ein Beispiel für echte Menschlichkeit.<br><br>
+            Seine Botschaft: Jeder kann einen Beitrag für eine bessere Welt leisten – durch Mitgefühl, Engagement und Verantwortung.</p>
+            <ul style="font-size:1.1em;text-align:left;max-width:700px;margin:0 auto 1em auto;color:#4e3b1f;">
+            </ul>
+        </div>
+    <div id="chapter-8" class="chapter">
+        <h2>Informationsquellen</h2>
+        <img src="images/der gude albert/albert_chill.jpg" alt="Albert Schweitzer chillt" style="max-width: 240px; width: 100%; border-radius: 32px; box-shadow: 0 8px 32px rgba(220,180,255,0.18); border: 3px solid #ffecb3; background: #fffde7;">
+        <p>Für diese Präsentation wurden folgende Quellen verwendet:</p>
+        <ul style="font-size:1.1em;text-align:left;max-width:700px;margin:0 auto 1em auto;color:#4e3b1f;">
+            <li>Deutsche Biographie: <a href="https://www.deutsche-biographie.de/sfz106815.html" target="_blank">Albert Schweitzer</a></li>
+            <li>Planet Wissen: <a href="https://www.planet-wissen.de/geschichte/persoenlichkeiten/albert_schweitzer/index.html" target="_blank">Albert Schweitzer</a></li>
+            <li>Schweitzer Stiftung: <a href="https://albert-schweitzer-stiftung.de/ueber-uns/das-sind-wir/albert-schweitzer" target="_blank">schweitzerstiftung.de</a></li>
+            <li>Bilder: Eigene Sammlung & Wikimedia Commons</li>
+        </ul>
+        <p style="font-size:1.1em;color:#7e57c2;">Vielen Dank für eure Aufmerksamkeit!</p>
+    </div>
+    </div>
+    <script>
+    window.current = 0;
+        function showChapter(newIdx, direction) {
+            const chapters = document.querySelectorAll('.chapter');
+            const next = chapters[newIdx];
+            chapters.forEach(ch => ch.classList.remove('active'));
+            next.classList.add('active');
+            next.style.zIndex = 10;
+            next.classList.remove('anim-fadein','anim-fadein-alt','anim-slideleft','anim-slideleft-alt','anim-slideleft-2','anim-slideleft-3','anim-slideright','anim-slideright-alt','anim-slideright-2','anim-slideright-3');
+            if (direction === 'next') {
+                const leftAnims = ['anim-slideleft','anim-slideleft-alt','anim-slideleft-2','anim-slideleft-3'];
+                next.classList.add(leftAnims[Math.floor(Math.random()*leftAnims.length)]);
+            } else if (direction === 'prev') {
+                const rightAnims = ['anim-slideright','anim-slideright-alt','anim-slideright-2','anim-slideright-3'];
+                next.classList.add(rightAnims[Math.floor(Math.random()*rightAnims.length)]);
+            } else if (direction === 'restart') {
+                next.classList.add(Math.random() > 0.5 ? 'anim-fadein' : 'anim-fadein-alt');
+            } else {
+                next.classList.add('anim-fadein');
+            }
+            window.current = newIdx;
+            const chapterInput = document.getElementById('chapterInput');
+            if (chapterInput) chapterInput.value = current + 1;
+            const nextBtn = document.getElementById('global-next-btn');
+            const prevBtn = document.getElementById('global-prev-btn');
+            if (current === 0) {
+                prevBtn.style.display = 'none';
+                nextBtn.textContent = 'Weiter';
+                nextBtn.onclick = nextOrRestart;
+            } else if (current === 8) {
+                prevBtn.style.display = '';
+                nextBtn.textContent = 'Nochmal ansehen';
+                nextBtn.onclick = restartPresentation;
+            } else {
+                prevBtn.style.display = '';
+                nextBtn.textContent = 'Weiter';
+                nextBtn.onclick = nextOrRestart;
+            }
+        }
+        setTimeout(function() {
+            window.goToChapter = function(idx) {
+                if (idx >= 0 && idx <= 8) {
+                    showChapter(idx, 'goto');
+                }
+            }
+            window.goToInputChapter = function() {
+                const val = parseInt(document.getElementById('chapterInput').value);
+                if (!isNaN(val) && val >= 1 && val <= 9) {
+                    window.goToChapter(val - 1);
+                }
+            }
+        }, 0);
+        function nextOrRestart() {
+            if (current < 8) {
+                showChapter(current + 1, 'next');
+            } else {
+                restartPresentation();
+            }
+        }
+        function prevChapter() {
+            if (current > 0) {
+                showChapter(current - 1, 'prev');
+            }
+        }
+        function restartPresentation() {
+            showChapter(0, 'restart');
+        }
+        function toggleFullscreen() {
+            let elem = document.documentElement;
+            if (!document.fullscreenElement) {
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen();
+                } else if (elem.mozRequestFullScreen) {
+                    elem.mozRequestFullScreen();
+                } else if (elem.webkitRequestFullscreen) {
+                    elem.webkitRequestFullscreen();
+                } else if (elem.msRequestFullscreen) {
+                    elem.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.mozCancelFullScreen) {
+                    document.mozCancelFullScreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+        }
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(function() {
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-img');
+            const modalTitle = document.getElementById('modal-title');
+            const modalClose = document.getElementById('modal-close');
+            const modalPrev = document.getElementById('modal-prev');
+            const modalNext = document.getElementById('modal-next');
+            let galleryImages = [];
+            let currentImgIdx = 0;
+
+            galleryImages = Array.from(document.querySelectorAll('.chapter img'));
+            galleryImages.forEach((img, idx) => {
+                img.style.cursor = 'zoom-in';
+                img.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    currentImgIdx = idx;
+                    showModalImg(currentImgIdx);
+                });
+            });
+
+            function showModalImg(idx) {
+                modal.style.display = 'flex';
+                modalImg.src = galleryImages[idx].src;
+                modalImg.alt = galleryImages[idx].alt;
+                modalTitle.textContent = galleryImages[idx].alt;
+                modalPrev.style.display = idx > 0 ? '' : 'none';
+                modalNext.style.display = idx < galleryImages.length - 1 ? '' : 'none';
+            }
+            modalClose.onclick = function() {
+                modal.style.display = 'none';
+            };
+            modalPrev.onclick = function() {
+                if (currentImgIdx > 0) {
+                    currentImgIdx--;
+                    showModalImg(currentImgIdx);
+                }
+            };
+            modalNext.onclick = function() {
+                if (currentImgIdx < galleryImages.length - 1) {
+                    currentImgIdx++;
+                    showModalImg(currentImgIdx);
+                }
+            };
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }, 0);
+    });
+    </script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('keydown', function(e) {
+            const modal = document.getElementById('image-modal');
+            if (modal && modal.style.display === 'flex') {
+                if (e.key === 'ArrowRight') {
+                    document.getElementById('modal-next').click();
+                } else if (e.key === 'ArrowLeft') {
+                    document.getElementById('modal-prev').click();
+                } else if (e.key === 'Escape') {
+                    document.getElementById('modal-close').click();
+                }
+            } else {
+                if (e.key === 'ArrowRight') {
+                    document.getElementById('global-next-btn').click();
+                } else if (e.key === 'ArrowLeft') {
+                    document.getElementById('global-prev-btn').click();
+                }
+            }
+        });
+    });
+    </script>
+    <style>
+    </style>
+</body>
+</html>
